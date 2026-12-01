@@ -1,0 +1,146 @@
+5. pfSense Firewall Deployment
+
+Objective
+
+Deploy a free, virtualized firewall to provide traffic control, network segmentation, firewall logging, and security monitoring.
+
+Technology
+
+pfSense Community Edition 2.9.2
+
+Installation Process
+
+Downloaded the Netgate Installer ISO for AMD64 virtual machines.
+
+Created a new virtual machine using VMware Workstation.
+
+Selected FreeBSD 14 as the guest operating system.
+
+Configured virtual CPU, memory, storage, and networking.
+
+Attached the Netgate Installer ISO.
+
+Booted the installer.
+
+Selected pfSense Community Edition rather than pfSense Plus.
+
+Configured the installation disk.
+
+Selected ZFS as the filesystem.
+
+Used GPT partitioning.
+
+Selected a single-disk ZFS stripe configuration.
+
+Installed pfSense on a 20 GB VMware virtual NVMe disk.
+
+Successfully booted into the pfSense console.
+
+Initial Virtual Hardware
+
+Component
+
+Configuration
+
+Guest OS
+
+FreeBSD 14 64-bit
+
+Virtual disk
+
+20 GB NVMe
+
+Network Adapter
+
+VMware NAT
+
+Adapter emulation
+
+Intel E1000
+
+Filesystem
+
+ZFS
+
+Partitioning
+
+GPT
+
+Network Configuration
+
+The WAN interface was configured as:
+
+Interface: em0
+Mode: DHCP
+Observed IP: 192.168.112.128/24
+
+LAN interface configuration and network segmentation are planned for the next implementation phase.
+
+Troubleshooting: Installer Network Failure
+
+One of the main technical challenges during deployment was a network adapter compatibility issue.
+
+Initial symptoms:
+
+Cannot connect to installer daemon.
+
+Network tests also returned:
+
+ping: sendto: No route to host
+
+Inspection of the FreeBSD network interfaces showed that the expected Ethernet interface was not available.
+
+Investigation:
+
+Checked VMware NAT configuration.
+
+Verified virtual network adapter connection settings.
+
+Increased the virtual machine's allocated memory.
+
+Used the FreeBSD terminal to investigate network connectivity.
+
+Executed ifconfig.
+
+Identified that the guest operating system was not detecting a usable Ethernet interface.
+
+Investigated VMware's virtual network adapter configuration.
+
+Solution:
+
+The VMware virtual machine configuration file (.vmx) was edited to explicitly use an Intel E1000 adapter:
+
+ethernet0.virtualDev = "e1000"
+
+After restarting the VM, FreeBSD detected:
+
+em0
+
+The Netgate Installer then progressed successfully through installation.
+
+Lessons Learned
+
+Virtual network adapter compatibility can prevent an operating system from detecting its network interface.
+
+VMware NAT configuration alone does not guarantee guest connectivity.
+
+ifconfig is an important troubleshooting utility.
+
+VMware .vmx files can be used to configure virtual hardware parameters.
+
+Network connectivity issues should be investigated at both the hypervisor and operating system levels.
+
+Future Work
+
+Configure a dedicated LAN interface.
+
+Create an isolated VMware virtual network.
+
+Enable firewall logging.
+
+Forward pfSense logs to QRadar.
+
+Investigate blocked connections and policy violations.
+
+Integrate Suricata for intrusion detection.
+
