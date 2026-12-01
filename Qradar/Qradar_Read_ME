@@ -1,0 +1,54 @@
+4. IBM QRadar SIEM Deployment
+
+Objective
+
+Deploy an enterprise SIEM platform that can eventually collect, normalize, correlate, and investigate security events from multiple systems.
+
+Work Completed
+
+Created and configured QRadar virtual machines using VMware Workstation.
+
+Installed QRadar in a Red Hat Enterprise Linux-based environment.
+
+Booted the QRadar virtual machine and accessed its Linux console.
+
+Worked with QRadar virtual hardware and resource allocations.
+
+Investigated QRadar performance issues, including elevated resource consumption.
+
+Experimented with PCAP-based event and traffic analysis.
+
+Practiced virtual machine administration and service troubleshooting.
+
+Technologies
+
+IBM QRadar
+
+Red Hat Enterprise Linux
+
+VMware Workstation
+
+Linux command-line administration
+
+Network packet captures
+
+Current Status
+
+The QRadar environment has been installed and used for initial testing. End-to-end ingestion from the new Ubuntu and pfSense virtual machines has not yet been verified.
+
+Planned Tasks
+
+-Verify the active QRadar version and network configuration.
+Configure Linux Syslog log sources.
+
+Configure pfSense firewall log collection.
+
+Validate DSM parsing.
+
+Create custom correlation rules.
+
+Investigate generated offenses.
+
+Write AQL queries.
+
+Document detection scenarios and incident investigations.
