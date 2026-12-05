@@ -1,1 +1,49 @@
+8. Wazuh Security Monitoring Deployment
+Objective
+Implement endpoint detection and centralized security monitoring with Wazuh.
 
+The planned Wazuh installation consists of:
+
+Wazuh Manager
+Wazuh Indexer
+Wazuh Dashboard
+Wazuh Agent on the existing Ubuntu Server
+Why Wazuh?
+Wazuh was selected to provide hands-on experience with endpoint security monitoring, alert analysis, file integrity monitoring, and security detection.
+
+It also provides a dedicated web interface for investigating endpoint events.
+
+Wazuh VM Configuration
+Component	Configuration
+Virtual machine name	wazuh-SIEM
+Operating system	Ubuntu Server 24.04.5
+RAM	8 GB
+CPU	4 vCPUs
+Virtual disk	50 GB
+Networking	VMware NAT
+Hypervisor	VMware Workstation
+Work Completed
+Evaluated Wazuh as an alternative to OpenEDR for Linux endpoint monitoring.
+Selected the full Wazuh deployment to obtain the web dashboard.
+Created a dedicated Wazuh virtual machine.
+Configured virtual CPU and memory resources.
+Created a separate 50 GB virtual disk.
+Attached the Ubuntu Server installation ISO.
+Successfully booted the Ubuntu installer.
+Selected the standard Ubuntu Server installation.
+Current Status
+Operating system installation in progress.
+
+The Wazuh Manager, Indexer, Dashboard, and Agent have not yet been verified as installed or operational.
+
+Planned Tasks
+Complete Ubuntu Server installation on the Wazuh VM.
+Install the Wazuh Manager, Indexer, and Dashboard.
+Access the Wazuh web interface.
+Install Wazuh Agent on the original linuxq server.
+Enroll the agent with the manager.
+Verify agent connectivity.
+Generate test security events.
+Analyze Wazuh alerts.
+Export selected alerts for QRadar analysis.
+Implement and validate an alert forwarding integration.
