@@ -1,0 +1,56 @@
+6. Ubuntu Server Deployment
+Objective
+Deploy a Linux server that can act as a monitored endpoint and generate system, authentication, and security events.
+
+Operating System
+Ubuntu Server 24.04.5 LTS
+
+Virtual Machine Configuration
+Component	Configuration
+OS	Ubuntu Server 24.04.5
+CPU	2 vCPUs
+RAM	4 GB configured during setup
+Disk	25 GB NVMe
+Network	VMware NAT
+Hostname	linuxq
+Administrative user	socadmin
+Installation Process
+Downloaded the Ubuntu Server AMD64 ISO.
+Created a virtual machine using VMware Workstation.
+Selected Ubuntu Server as the operating system.
+Configured networking using DHCP.
+Configured storage using LVM.
+Created an administrative Linux user account.
+Enabled the OpenSSH installation option.
+Skipped optional server snaps.
+Completed operating system installation.
+Removed the installation ISO.
+Successfully booted Ubuntu Server.
+Logged into the system using the administrative account.
+Storage Configuration
+The initial installation used:
+
+A 25 GB virtual NVMe disk.
+An ext4 root filesystem.
+A separate /boot partition.
+Logical Volume Manager (LVM).
+The installer initially created an approximately 11.5 GB root logical volume, leaving additional free space in the volume group for expansion.
+
+Network Configuration
+The Ubuntu server received the following DHCP address:
+
+Hostname: linuxq
+Interface: ens33
+IP Address: 192.168.112.130/24
+Basic Administration
+Commands used during initial validation included:
+
+hostnamectl
+ip a
+ip -4 addr
+Lessons Learned
+Ubuntu Server can be deployed without a graphical interface.
+Linux server administration is performed primarily through the command line.
+DHCP simplifies initial virtual machine networking.
+LVM provides flexible disk management.
+A server can be configured to host network services and security-monitoring software.
